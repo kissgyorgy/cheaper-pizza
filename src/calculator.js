@@ -1,5 +1,14 @@
-export function calculate({ quantity, diameter, price }) {
-  const count = Number(quantity);
+// Always convert from the last measurement the user entered. Switching units
+// back and forth must not accumulate rounding errors or break a tie.
+export function diameterIn({ diameter, unit }, target) {
+  if (unit === target || diameter === "") return diameter;
+  return target === "cm" ? diameter * 2.54 : diameter / 2.54;
+}
+
+export function calculate(pizza, unit = pizza.unit) {
+  const count = Number(pizza.quantity);
+  const { price } = pizza;
+  const diameter = diameterIn(pizza, unit);
   if (
     !Number.isSafeInteger(count) ||
     count < 1 ||
@@ -29,10 +38,4 @@ export function compare(results) {
   if (savings < 1e-12) return { tie: true };
 
   return { winner: results.indexOf(best), savings };
-}
-
-export function convertDiameter(value, toUnit) {
-  if (value === "") return "";
-  const converted = toUnit === "cm" ? value * 2.54 : value / 2.54;
-  return Number(converted.toFixed(5));
 }

@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
-import { calculate, compare, convertDiameter } from "./calculator";
+import { calculate, compare, diameterIn } from "./calculator";
 
-const small = { quantity: "2", diameter: "10", price: "12.00" };
-const large = { quantity: "1", diameter: "16", price: "22.00" };
+const small = { quantity: "2", diameter: "10", unit: "in", price: "12.00" };
+const large = { quantity: "1", diameter: "16", unit: "in", price: "22.00" };
 
 test("quantity scales the order totals but not the price per unit area", () => {
   const result = calculate(small);
@@ -44,7 +44,13 @@ test("an incomplete comparison has no winner", () => {
 });
 
 test("diameters convert in both directions without filling empty fields", () => {
-  expect(convertDiameter("10", "cm")).toBe(25.4);
-  expect(convertDiameter(25.4, "in")).toBe(10);
-  expect(convertDiameter("", "in")).toBe("");
+  expect(diameterIn(small, "cm")).toBe(25.4);
+  expect(diameterIn({ diameter: 25.4, unit: "cm" }, "in")).toBe(10);
+  expect(diameterIn({ ...small, diameter: "" }, "cm")).toBe("");
+});
+
+test("changing units preserves a tie even when the displayed diameter rounds", () => {
+  const a = { ...small, unit: "cm", diameter: 30, price: 9 };
+  const b = { ...small, unit: "cm", diameter: 40, price: 16 };
+  expect(compare([calculate(a, "in"), calculate(b, "in")]).tie).toBe(true);
 });
