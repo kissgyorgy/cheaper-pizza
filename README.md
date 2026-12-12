@@ -1,15 +1,16 @@
-# Pizza calculator
+# Cheaper Pizza
 
-This app answers the question to the age-old problem:
-Which pizza is more cost-effective (better value);
-2 pieces with a smaller diameter, or 1 bigger piece?
+Which is better value: two small pizzas or one large one? Enter the quantity,
+diameter and price **per pizza** for each option. The calculator compares the
+price per square inch or square centimeter and shows how much you save over
+the next best deal.
 
-You provide the following values:
+Run `just up` with [devenv](https://devenv.sh/) to install the dependencies
+and start Vite at <http://localhost:5173/>. With Bun installed, you can also
+run `bun install --frozen-lockfile` and `bun run dev` directly.
 
-- pizza size in diameter
-- how many pieces
-- price of the whole pizza
+- `bun test` runs the calculator tests.
+- `bun run build` creates the static site in `build/`.
+- `bun run preview` serves the production build locally.
 
-and it will answer the question:
-
-![Screenshot of the Pizza Calculator](screenshot.png)
+![Comparing two 10-inch pepperoni pizzas with one 16-inch veggie pizza](screenshot.webp)
