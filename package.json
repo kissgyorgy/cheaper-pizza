@@ -3,9 +3,11 @@
   "version": "0.1.0",
   "homepage": "https://kissgyorgy.me/cheaper-pizza/",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "bun ./index.html",
-    "build": "bun build ./index.html --production --outdir=build",
+    "dev": "bun --bun vite",
+    "build": "bun --bun vite build",
+    "preview": "bun --bun vite preview",
     "test": "bun test"
   },
   "dependencies": {
