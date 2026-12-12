@@ -17,5 +17,6 @@ run `bun install --frozen-lockfile` and `bun run dev` directly.
 - `bun test` runs the calculator tests.
 - `bun run build` creates the static site in `build/`.
 - `bun run preview` serves the production build locally.
+- `just deploy` builds and copies the static site to `nixstinger` for `cheaper-pizza.kissgyorgy.me`.
 
 ![Comparing two 10-inch pepperoni pizzas with one 16-inch veggie pizza](screenshot.webp)
