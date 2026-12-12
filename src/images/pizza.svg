@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <path id="dough" d="M9 112Q7 91 19 74C23 56 41 35 58 26Q71 14 95 11C112 3 143 7 158 14C181 19 206 39 212 54Q229 74 230 104C236 119 227 144 223 158Q211 187 186 203C174 217 142 228 121 225Q89 229 66 214C50 209 36 193 30 180Q8 158 9 132Q6 123 9 112Z"/>
+    <g id="pepperoni">
+      <path d="M-17 1Q-18-9-9-15C-1-20 13-16 16-6Q21 8 8 16C-6 22-18 12-17 1Z" fill="#da3521" stroke="#732919" stroke-width="2.7"/>
+      <path d="M-15 2C-10 14 11 16 15-2C19 14-9 26-15 2Z" fill="#ae261c"/>
+      <path d="M-12-5Q-10-10-4-12M1-12L3-11" fill="none" stroke="#ff9970" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M8-7l2 2M0-3l1 1M-8 4h1M5 8l2-1" fill="none" stroke="#a2291b" stroke-width="3.5" stroke-linecap="round"/>
+      <circle r="1.7" cx="3" cy="4" fill="#ff7445"/>
+    </g>
+    <g id="basil" stroke="#323217" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0Q-16-13 1-30C12-22 13-9 0 0Z" fill="#548827" stroke-width="2.4"/>
+      <path d="M-1-3Q-9-16 1-27Q-2-10-1-3" fill="#90b534" stroke="none"/>
+      <path d="M0 2Q-2-8 1-18M0-8L5-14" fill="none" stroke-width="1.7"/>
+    </g>
+    <g id="olive" stroke="#34201b">
+      <path fill="#473133" fill-rule="evenodd" stroke-width="2" d="M-11 0a11 10 0 1 0 22 0a11 10 0 1 0-22 0M-5 0a5 4.5 0 1 0 10 0a5 4.5 0 1 0-10 0"/>
+      <path d="M-7-3Q-5-7 0-7" fill="none" stroke="#a78372" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <g id="tomato" stroke-linejoin="round">
+      <path d="M-19-1C-18-24 17-28 19-1C21 12 10 20-1 19Q-20 17-19-1Z" fill="#f54a27" stroke="#872614" stroke-width="2.5"/>
+      <path d="M-11-8Q-21-1-7 10L-2 2ZM-7-12L0-4L7-12Q2-17-7-12M11-8L4 2L8 10Q19 3 11-8M-5 13L0 6L5 13Q0 16-5 13" fill="#ffae58" stroke="#c42719" stroke-width="1.7"/>
+      <path d="M-14-6Q-12-11-8-13" fill="none" stroke="#ffd6a2" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="mushroom" stroke="#63371f" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-18 0C-17-21 17-22 18-1C19 9 4 5 0 4Q-23 9-18 0Z" fill="#d5a071" stroke-width="2.6"/>
+      <path d="M-16 3C-13-5 10-7 17 2L13 5Q-16 8-16 3Z" fill="#915132" stroke-width="1.6"/>
+      <path d="M-5 1L-7 13Q-1 18 7 13L4 1Z" fill="#fff0c1" stroke-width="2.3"/>
+      <path d="M-12-5Q-10-9-4-10" fill="none" stroke="#ffe0ac" stroke-width="2.6"/>
+    </g>
+    <path id="pepper" d="M-19 6Q-11 9-10-3Q-10-12 0-10T12-4Q19-5 20 4Q10 1 6 6Q2-4-3-1Q-8 17-19 13Z" fill="#6ea52c" stroke="#395422" stroke-width="2.6" stroke-linejoin="round"/>
+    <path id="onion" d="M-20 6Q-4-13 19 2Q-4-25-20 6Z" fill="#f7b0aa" stroke="#94395a" stroke-width="2.4" stroke-linejoin="round"/>
+    <g id="flecks" stroke-linecap="round" fill="none">
+      <path d="M8 4l3 2M20-3l1-3M5-7h1M34 10l2-2" stroke="#e88a24" stroke-width="3.5"/>
+      <path d="M0 0l2-3M24 7l4 2M13 1h1" stroke="#605924" stroke-width="3"/>
+    </g>
+  </defs>
+
+  <g id="base" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#dough" y="7" fill="#b45b18" stroke="#402119" stroke-width="4.6"/>
+    <use href="#dough" fill="#f49a31" stroke="#402119" stroke-width="4.2"/>
+    <path d="M16 111Q15 79 31 64Q41 44 66 32Q97 6 148 17Q189 28 207 59Q178 36 156 33L52 67L25 124Q24 149 42 177Q17 156 16 111" fill="#ffc55d"/>
+    <path d="M26 126C19 94 44 49 73 38Q95 22 121 25Q164 23 190 55C218 73 222 135 200 164Q185 191 152 201C122 213 76 206 54 180Q29 163 26 126" fill="#d33c18" stroke="#823614" stroke-width="3"/>
+    <path d="M32 113Q27 95 42 81Q42 63 64 58C70 43 84 47 94 36Q105 28 126 34Q139 26 156 40Q167 38 176 50C181 56 200 61 199 79Q213 92 207 112C218 132 198 139 199 154Q198 166 185 170Q179 185 161 185Q154 199 130 198Q116 205 105 196Q91 200 80 188Q64 188 59 173Q38 166 41 147Q26 141 32 113" fill="#ffbe32" stroke="#8e4214" stroke-width="2.5"/>
+    <path d="M36 116Q30 99 47 83Q47 67 68 64Q79 43 95 45Q103 32 122 39Q143 32 153 46Q168 43 174 58Q193 62 191 81Q207 95 199 111Q213 127 195 136Q204 155 183 161Q179 181 161 177Q147 195 130 188Q119 198 101 188Q79 193 76 175Q55 175 55 154Q37 152 45 132Q33 129 36 116Z" fill="#ffde69"/>
+    <path d="M44 97Q51 72 69 84T102 66Q109 44 128 53Q151 43 165 69C181 72 192 98 164 112Q149 116 147 133T125 165Q117 185 97 164T62 153Q38 142 60 118Q44 120 44 97M155 161Q147 137 174 135Q193 126 183 154T155 161" fill="#ffec94"/>
+    <g fill="none">
+      <path d="M17 94l3-9M32 62l7-9M47 48Q52 42 56 41M79 25l9-4M108 15q8-2 17 0M160 23l8 3M187 40l6 5M17 125l1 5" stroke="#fff1a1" stroke-width="4.6"/>
+      <path d="M20 111l-1 6M22 78l3-3M40 60l3-4M63 40l4-3M74 28l4-2M101 21l2-2M142 19l9 2M177 33l2 2M197 52l5 8M215 79l1 3M222 110v3M216 136l-1 5M204 164l-2 4M189 184l-5 5M166 201l-4 2M139 211l-10 2M110 216l-4-2M80 208l-5-4M56 191l-4-2M38 169l-2-4M24 151l-2-6" stroke="#ad4e13" stroke-width="4.2"/>
+      <path d="M25 92h1M33 71l2-4M53 51h1M90 24h1M114 20h1M158 26h1M176 39h1M205 69l2 3M220 98h1M212 149h1M199 171h1M169 192h1M149 206h1M98 211h1M68 198h1M31 163h1M17 136h1" stroke="#702f16" stroke-width="3"/>
+    </g>
+    <use href="#flecks" transform="translate(55 90) rotate(-54)"/>
+    <use href="#flecks" transform="translate(94 50) rotate(30)"/>
+    <use href="#flecks" transform="translate(153 52) rotate(10)"/>
+    <use href="#flecks" transform="translate(120 77) rotate(100)"/>
+    <use href="#flecks" transform="translate(149 105) rotate(-34)"/>
+    <use href="#flecks" transform="translate(86 122) rotate(144)"/>
+    <use href="#flecks" transform="translate(155 148) rotate(2)"/>
+    <use href="#flecks" transform="translate(93 157) rotate(27)"/>
+    <use href="#flecks" transform="translate(183 104) rotate(56)"/>
+    <use href="#flecks" transform="translate(123 142) rotate(-50)"/>
+  </g>
+
+  <g id="pepperoni-pizza">
+    <use href="#pepperoni" transform="translate(115 52) rotate(12) scale(.96)"/>
+    <use href="#pepperoni" transform="translate(161 67) rotate(-31)"/>
+    <use href="#pepperoni" transform="translate(183 110) rotate(26) scale(1.05)"/>
+    <use href="#pepperoni" transform="translate(173 154) rotate(-30) scale(.95)"/>
+    <use href="#pepperoni" transform="translate(130 178) rotate(-9)"/>
+    <use href="#pepperoni" transform="translate(82 168) rotate(45) scale(.96)"/>
+    <use href="#pepperoni" transform="translate(54 130) rotate(17)"/>
+    <use href="#pepperoni" transform="translate(69 80) rotate(32) scale(1.04)"/>
+    <use href="#pepperoni" transform="translate(99 105) rotate(-26)"/>
+    <use href="#pepperoni" transform="translate(137 100) rotate(19) scale(.95)"/>
+    <use href="#pepperoni" transform="translate(117 137) rotate(32) scale(1.05)"/>
+    <use href="#basil" transform="translate(89 66) rotate(42) scale(.61)"/>
+    <use href="#basil" transform="translate(141 134) rotate(65) scale(.76)"/>
+    <use href="#basil" transform="translate(141 134) rotate(153) scale(.64)"/>
+    <use href="#basil" transform="translate(93 147) rotate(-46) scale(.78)"/>
+    <use href="#basil" transform="translate(93 147) rotate(-105) scale(.58)"/>
+  </g>
+  <g id="veggie-pizza">
+    <use href="#tomato" transform="translate(122 56) rotate(18)"/>
+    <use href="#tomato" transform="translate(66 119) rotate(-33)"/>
+    <use href="#tomato" transform="translate(155 139) rotate(-49) scale(1.05)"/>
+    <use href="#pepper" transform="translate(61 86) rotate(-49)"/>
+    <use href="#pepper" transform="translate(110 128) rotate(50)"/>
+    <use href="#pepper" transform="translate(154 174) rotate(156) scale(.87)"/>
+    <use href="#pepper" transform="translate(182 79) rotate(60) scale(.82)"/>
+    <use href="#onion" transform="translate(96 67) rotate(-70)"/>
+    <use href="#onion" transform="translate(134 94) rotate(-26)"/>
+    <use href="#onion" transform="translate(182 139) rotate(110)"/>
+    <use href="#onion" transform="translate(107 180) rotate(193)"/>
+    <use href="#onion" transform="translate(78 144) rotate(-43) scale(.8)"/>
+    <use href="#mushroom" transform="translate(91 95) rotate(31) scale(1.02)"/>
+    <use href="#mushroom" transform="translate(149 93) rotate(-30)"/>
+    <use href="#mushroom" transform="translate(109 157) rotate(-18)"/>
+    <use href="#olive" transform="translate(64 157) rotate(10) scale(.87)"/>
+    <use href="#olive" transform="translate(80 60) rotate(-17) scale(.84)"/>
+    <use href="#olive" transform="translate(154 64) rotate(34)"/>
+    <use href="#olive" transform="translate(186 109) rotate(-18)"/>
+    <use href="#olive" transform="translate(120 101) rotate(15) scale(.82)"/>
+    <use href="#olive" transform="translate(134 177) rotate(45) scale(.88)"/>
+    <use href="#basil" transform="translate(132 131) rotate(-6) scale(.84)"/>
+    <use href="#basil" transform="translate(132 131) rotate(45) scale(.64)"/>
+    <use href="#basil" transform="translate(88 172) rotate(-15) scale(.84)"/>
+    <use href="#basil" transform="translate(166 88) rotate(139) scale(.67)"/>
+  </g>
+  <g id="margherita-pizza">
+    <use href="#tomato" transform="translate(130 59) rotate(18) scale(1.13)"/>
+    <use href="#tomato" transform="translate(67 88) rotate(-33)"/>
+    <use href="#tomato" transform="translate(171 131) rotate(-49) scale(1.16)"/>
+    <use href="#tomato" transform="translate(95 168) rotate(-49)"/>
+    <use href="#tomato" transform="translate(111 112) rotate(42) scale(1.22)"/>
+    <use href="#basil" transform="translate(143 96) rotate(42) scale(1.3)"/>
+    <use href="#basil" transform="translate(143 96) rotate(105)"/>
+    <use href="#basil" transform="translate(97 77) rotate(-16)"/>
+    <use href="#basil" transform="translate(80 121) rotate(-111)"/>
+    <use href="#basil" transform="translate(80 121) rotate(-165) scale(.9)"/>
+    <use href="#basil" transform="translate(145 178) rotate(-27) scale(1.16)"/>
+    <use href="#basil" transform="translate(145 178) rotate(36) scale(.86)"/>
+  </g>
+</svg>

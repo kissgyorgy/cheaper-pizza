@@ -1,21 +1,41 @@
-import mixedPizzaImg from "./images/mixed.png";
-import olivePizzaImg from "./images/olive-salad.png";
-import pepperoniPizzaImg from "./images/pepperoni.png";
-import veggiesPizzaImg from "./images/veggies.png";
-
-const PIZZAS = [
-  { name: "Mixed", image: mixedPizzaImg, diameter: 23, price: 1500, pieces: 3 },
-  { name: "Veggies", image: veggiesPizzaImg, diameter: 32, price: 1800, pieces: 2 },
-  { name: "Olives", image: olivePizzaImg, diameter: 45, price: 4000, pieces: 1 },
-  { name: "Pepperoni", image: pepperoniPizzaImg, diameter: 50, price: 6000, pieces: 1 },
+const menu = [
+  {
+    name: "Pepperoni",
+    topping: "pepperoni",
+    diameter: 10,
+    unit: "in",
+    price: "12.00",
+    quantity: 2,
+  },
+  {
+    name: "Veggie",
+    topping: "veggie",
+    diameter: 16,
+    unit: "in",
+    price: "22.00",
+    quantity: 1,
+  },
+  {
+    name: "Margherita",
+    topping: "margherita",
+    diameter: 12,
+    unit: "in",
+    price: "16.00",
+    quantity: 1,
+  },
 ];
 
-function getNextPizza(inputs) {
-  let next = PIZZAS[inputs.length];
-  if (next === undefined) {
-    next = inputs[inputs.length - 1];
-  }
-  return next;
-}
+export const initialPizzas = menu
+  .slice(0, 2)
+  .map((pizza, id) => ({ ...pizza, id }));
 
-export { PIZZAS, getNextPizza };
+export function nextPizza(pizzas) {
+  const id = pizzas.at(-1).id + 1;
+  const pizza = menu.find(
+    (item) => !pizzas.some((p) => p.topping === item.topping),
+  ) ?? {
+    ...menu[id % menu.length],
+    name: `Pizza ${id + 1}`,
+  };
+  return { ...pizza, id };
+}
