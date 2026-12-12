@@ -1,7 +1,13 @@
 // Always convert from the last measurement the user entered. Switching units
 // back and forth must not accumulate rounding errors or break a tie.
 export function diameterIn({ diameter, unit }, target) {
-  if (unit === target || diameter === "") return diameter;
+  if (
+    unit === target ||
+    diameter === "" ||
+    !Number.isFinite(Number(diameter))
+  ) {
+    return diameter;
+  }
   return target === "cm" ? diameter * 2.54 : diameter / 2.54;
 }
 

@@ -100,11 +100,19 @@ export function formatters(language, currency) {
   };
   const format = (options) => new Intl.NumberFormat(language, options).format;
   const percent = format({ style: "percent", maximumFractionDigits: 1 });
+  const decimal = format({ useGrouping: false, maximumFractionDigits: 2 });
   return {
+    // Keep trailing separators and zeros while typing. Only converted diameters
+    // arrive as numbers and need rounding for display.
+    input(value) {
+      if (typeof value === "number") return decimal(value);
+      return language === "hu" ? value.replace(".", ",") : value;
+    },
     area: format({ minimumFractionDigits: 1, maximumFractionDigits: 1 }),
     total: format({
       ...money,
       minimumFractionDigits: currency === "HUF" ? 0 : 2,
+      maximumFractionDigits: 2,
     }),
     price: format({
       ...money,

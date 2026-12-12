@@ -70,6 +70,23 @@ function PizzaName({ name, text, onChange }) {
   );
 }
 
+function DecimalInput({ value, format, allowZero, onChange }) {
+  // Some browsers silently discard commas in number inputs, turning 25,4 into 254.
+  const valid = value !== "" && (allowZero ? value >= 0 : value > 0);
+  return (
+    <input
+      inputMode="decimal"
+      required
+      aria-invalid={!valid}
+      value={format(value)}
+      onChange={(event) => {
+        const next = event.target.value.replace(",", ".");
+        if (/^-?\d*\.?\d*$/.test(next)) onChange(next);
+      }}
+    />
+  );
+}
+
 function PizzaCard({
   pizza,
   result,
@@ -144,21 +161,10 @@ function PizzaCard({
         <label>
           {text.diameter}
           <span className="control">
-            <input
-              type="number"
-              inputMode="decimal"
-              min="0"
-              step="any"
-              required
-              aria-invalid={!(diameter > 0)}
-              value={
-                typeof diameter === "number"
-                  ? Number(diameter.toFixed(2))
-                  : diameter
-              }
-              onChange={(event) =>
-                update({ diameter: event.target.value, unit })
-              }
+            <DecimalInput
+              value={diameter}
+              format={format.input}
+              onChange={(diameter) => update({ diameter, unit })}
             />
             {unit}
           </span>
@@ -167,14 +173,11 @@ function PizzaCard({
           {text.each}
           <span className="control price">
             {symbol}
-            <input
-              type="number"
-              inputMode="decimal"
-              min="0"
-              step="any"
-              required
+            <DecimalInput
               value={price}
-              onChange={(event) => update({ price: event.target.value })}
+              format={format.input}
+              allowZero
+              onChange={(price) => update({ price })}
             />
           </span>
         </label>
