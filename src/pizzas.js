@@ -1,41 +1,48 @@
 const menu = [
   {
-    name: "Pepperoni",
     topping: "pepperoni",
     diameter: 10,
-    unit: "in",
     price: "12.00",
+    forints: "2500",
     quantity: 2,
   },
   {
-    name: "Veggie",
     topping: "veggie",
     diameter: 16,
-    unit: "in",
     price: "22.00",
+    forints: "4500",
     quantity: 1,
   },
   {
-    name: "Margherita",
     topping: "margherita",
     diameter: 12,
-    unit: "in",
     price: "16.00",
+    forints: "3000",
     quantity: 1,
   },
 ];
 
-export const initialPizzas = menu
-  .slice(0, 2)
-  .map((pizza, id) => ({ ...pizza, id }));
+// Only use local example prices for new pizzas, never convert a user's input.
+function sample({ forints, ...pizza }, id, currency) {
+  const price = currency === "HUF" ? forints : pizza.price;
+  return { ...pizza, id, price, unit: "in" };
+}
 
-export function nextPizza(pizzas) {
+export function initialPizzas(currency) {
+  return menu.slice(0, 2).map((pizza, id) => sample(pizza, id, currency));
+}
+
+export function nextPizza(pizzas, currency) {
   const id = pizzas.at(-1).id + 1;
   const pizza = menu.find(
     (item) => !pizzas.some((p) => p.topping === item.topping),
-  ) ?? {
-    ...menu[id % menu.length],
-    name: `Pizza ${id + 1}`,
-  };
-  return { ...pizza, id };
+  );
+  if (pizza) return sample(pizza, id, currency);
+  return { ...sample(menu[id % menu.length], id, currency), number: id + 1 };
+}
+
+export function pizzaName(pizza, text) {
+  if (pizza.name) return pizza.name;
+  if (pizza.number) return text.numbered(pizza.number);
+  return text.pizzas[pizza.topping];
 }

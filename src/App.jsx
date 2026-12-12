@@ -1,20 +1,15 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { calculate, compare, diameterIn } from "./calculator";
-import { initialPizzas, nextPizza } from "./pizzas";
+import { initialPizzas, nextPizza, pizzaName } from "./pizzas";
+import { currencies, loadSettings, saveSettings } from "./settings";
+import { formatters, translations } from "./translations";
 import pizzaArt from "./images/pizza.svg";
 import trophy from "./images/trophy.svg";
 import "./main.css";
 
-const currencies = {
-  USD: "$",
-  EUR: "€",
-  GBP: "£",
-  CAD: "$",
-  AUD: "$",
-  HUF: "Ft",
-  INR: "₹",
-};
 const icons = {
+  globe:
+    "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M3 12h18M12 3c5 4 5 14 0 18-5-4-5-14 0-18Z",
   plus: "M5 12h14M12 5v14",
   minus: "M5 12h14",
   close: "M6 6l12 12M18 6L6 18",
@@ -40,14 +35,14 @@ function Icon({ name }) {
   );
 }
 
-function PizzaName({ name, onChange }) {
+function PizzaName({ name, text, onChange }) {
   const [editing, setEditing] = useState(false);
   if (!editing) {
     return (
       <button
         className="pizza-name"
         onClick={() => setEditing(true)}
-        aria-label={`Rename ${name}`}
+        aria-label={text.rename(name)}
       >
         <span>{name}</span>
         <Icon name="edit" />
@@ -57,13 +52,14 @@ function PizzaName({ name, onChange }) {
   return (
     <input
       className="name-input"
-      aria-label="Pizza name"
+      aria-label={text.pizzaName}
       autoFocus
       defaultValue={name}
       maxLength={32}
       onFocus={(event) => event.target.select()}
       onBlur={(event) => {
-        onChange(event.target.value.trim() || name);
+        const value = event.target.value.trim();
+        if (value && value !== name) onChange(value);
         setEditing(false);
       }}
       onKeyDown={(event) => {
@@ -74,8 +70,19 @@ function PizzaName({ name, onChange }) {
   );
 }
 
-function PizzaCard({ pizza, result, winner, unit, symbol, update, remove }) {
-  const { name, quantity, price, topping } = pizza;
+function PizzaCard({
+  pizza,
+  result,
+  winner,
+  unit,
+  symbol,
+  text,
+  format,
+  update,
+  remove,
+}) {
+  const { quantity, price, topping } = pizza;
+  const name = pizzaName(pizza, text);
   const count = Number(quantity);
   const diameter = diameterIn(pizza, unit);
   return (
@@ -84,7 +91,7 @@ function PizzaCard({ pizza, result, winner, unit, symbol, update, remove }) {
         <button
           className="remove"
           onClick={remove}
-          aria-label={`Remove ${name}`}
+          aria-label={text.remove(name)}
         >
           <Icon name="close" />
         </button>
@@ -92,7 +99,7 @@ function PizzaCard({ pizza, result, winner, unit, symbol, update, remove }) {
       {winner && (
         <span className="badge">
           <Icon name="star" />
-          Best value
+          {text.best}
         </span>
       )}
       <div className="identity">
@@ -100,14 +107,18 @@ function PizzaCard({ pizza, result, winner, unit, symbol, update, remove }) {
           <use href={`${pizzaArt}#base`} />
           <use href={`${pizzaArt}#${topping}-pizza`} />
         </svg>
-        <PizzaName name={name} onChange={(name) => update({ name })} />
+        <PizzaName
+          name={name}
+          text={text}
+          onChange={(name) => update({ name })}
+        />
       </div>
       <div className="fields">
         <div>
-          <label htmlFor={`quantity-${pizza.id}`}>Quantity</label>
+          <label htmlFor={`quantity-${pizza.id}`}>{text.quantity}</label>
           <div className="control quantity">
             <button
-              aria-label={`Decrease ${name} quantity`}
+              aria-label={text.decrease(name)}
               disabled={count <= 1}
               onClick={() => update({ quantity: count - 1 })}
             >
@@ -123,7 +134,7 @@ function PizzaCard({ pizza, result, winner, unit, symbol, update, remove }) {
               onChange={(event) => update({ quantity: event.target.value })}
             />
             <button
-              aria-label={`Increase ${name} quantity`}
+              aria-label={text.increase(name)}
               onClick={() => update({ quantity: count + 1 })}
             >
               <Icon name="plus" />
@@ -131,7 +142,7 @@ function PizzaCard({ pizza, result, winner, unit, symbol, update, remove }) {
           </div>
         </div>
         <label>
-          Diameter
+          {text.diameter}
           <span className="control">
             <input
               type="number"
@@ -153,8 +164,8 @@ function PizzaCard({ pizza, result, winner, unit, symbol, update, remove }) {
           </span>
         </label>
         <label>
-          Price each
-          <span className="control">
+          {text.each}
+          <span className="control price">
             {symbol}
             <input
               type="number"
@@ -170,94 +181,106 @@ function PizzaCard({ pizza, result, winner, unit, symbol, update, remove }) {
       </div>
       <dl className="totals">
         <div>
-          <dt>Total area</dt>
-          <dd>{result ? `${result.totalArea.toFixed(1)} ${unit}²` : "—"}</dd>
+          <dt>{text.totalArea}</dt>
+          <dd>{result ? `${format.area(result.totalArea)} ${unit}²` : "—"}</dd>
         </div>
         <div>
-          <dt>Total price</dt>
-          <dd>{result ? `${symbol}${result.totalPrice.toFixed(2)}` : "—"}</dd>
+          <dt>{text.totalPrice}</dt>
+          <dd>{result ? format.total(result.totalPrice) : "—"}</dd>
         </div>
         <div className={winner ? "best-price" : ""}>
-          <dt>Price / {unit}²</dt>
-          <dd>{result ? `${symbol}${result.unitPrice.toFixed(3)}` : "—"}</dd>
+          <dt>
+            {text.price} / {unit}²
+          </dt>
+          <dd>{result ? format.price(result.unitPrice) : "—"}</dd>
         </div>
       </dl>
     </article>
   );
 }
 
-function Verdict({ pizzas, comparison, unit }) {
-  const area = unit === "in" ? "square inch" : "square centimeter";
+function Verdict({ pizzas, comparison, unit, text, format }) {
   if (!comparison) {
     return (
       <p className="notice" role="status">
-        {pizzas.length === 1
-          ? "Add another pizza to compare prices."
-          : "Enter a whole number of pizzas, a positive diameter and a price of zero or more."}
+        {pizzas.length === 1 ? text.single : text.invalid}
       </p>
     );
   }
   if (comparison.tie) {
     return (
       <p className="notice" role="status">
-        It’s a tie for the lowest price per {area}!
+        {text.tie(unit)}
       </p>
     );
   }
   const { winner, savings } = comparison;
-  const percent = savings < 0.001 ? "<0.1" : Number((savings * 100).toFixed(1));
+  const name = pizzaName(pizzas[winner], text);
   return (
     <div className="verdict">
       <img src={trophy} alt="" />
       <p role="status">
-        {pizzas[winner].name} is <em>{percent}% cheaper</em> per {area}
-        {pizzas.length > 2 && " than the next best pizza"}!
+        {text.verdict(name, format.savings(savings), unit, pizzas.length > 2)}
       </p>
     </div>
   );
 }
 
 export default function App() {
-  const [pizzas, setPizzas] = useState(initialPizzas);
-  const [unit, setUnit] = useState("in");
-  const [currency, setCurrency] = useState("USD");
+  const [settings, setSettings] = useState(loadSettings);
+  const { language, unit, currency } = settings;
+  const [pizzas, setPizzas] = useState(() => initialPizzas(currency));
+  const text = translations[language];
+  const format = useMemo(
+    () => formatters(language, currency),
+    [language, currency],
+  );
   const results = pizzas.map((pizza) => calculate(pizza, unit));
   const comparison = compare(results);
 
-  function reset() {
-    setPizzas(initialPizzas);
-    setUnit("in");
-    setCurrency("USD");
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = text.title;
+    document.querySelector('meta[name="description"]').content =
+      text.description;
+  }, [language, text]);
+
+  function updateSettings(changes) {
+    const next = { ...settings, ...changes };
+    setSettings(next);
+    saveSettings(next);
   }
 
   return (
     <main className={pizzas.length > 2 ? "many" : ""}>
       <h1>
-        Which pizza is{" "}
+        {text.question}{" "}
         <em>
-          cheaper?
+          {text.cheaper}
           <svg aria-hidden="true" viewBox="0 0 300 18" fill="currentColor">
             <path d="M1 14Q76-2 205 2Q274 3 299 13Q302 16 293 15Q169 2 7 18Q0 18 1 14Z" />
           </svg>
         </em>
       </h1>
       <div className="toolbar">
-        <div className="units" role="group" aria-label="Diameter unit">
+        <div className="units" role="group" aria-label={text.unit}>
           {["in", "cm"].map((value) => (
             <button
               key={value}
               aria-pressed={unit === value}
-              onClick={() => setUnit(value)}
+              onClick={() => updateSettings({ unit: value })}
             >
               {value}
             </button>
           ))}
         </div>
-        <div className="currency">
+        <div className="picker">
           <select
-            aria-label="Currency"
+            aria-label={text.currency}
             value={currency}
-            onChange={(event) => setCurrency(event.target.value)}
+            onChange={(event) =>
+              updateSettings({ currency: event.target.value })
+            }
           >
             {Object.entries(currencies).map(([code, symbol]) => (
               <option key={code} value={code}>
@@ -267,16 +290,43 @@ export default function App() {
           </select>
           <Icon name="down" />
         </div>
-        <button className="reset" aria-label="Reset" onClick={reset}>
+        <div className="picker language">
+          <Icon name="globe" />
+          <select
+            aria-label={text.language}
+            value={language}
+            onChange={(event) =>
+              updateSettings({ language: event.target.value })
+            }
+          >
+            <option lang="en" value="en">
+              English
+            </option>
+            <option lang="hu" value="hu">
+              Magyar
+            </option>
+          </select>
+          <span aria-hidden="true">{language.toUpperCase()}</span>
+          <Icon name="down" />
+        </div>
+        <button
+          className="reset"
+          aria-label={text.reset}
+          onClick={() => setPizzas(initialPizzas(currency))}
+        >
           <Icon name="reset" />
-          <span>Reset</span>
+          <span>{text.reset}</span>
         </button>
         <button
           className="add"
-          onClick={() => setPizzas([...pizzas, nextPizza(pizzas)])}
+          aria-label={text.add}
+          onClick={() => setPizzas([...pizzas, nextPizza(pizzas, currency)])}
         >
           <Icon name="plus" />
-          Add pizza
+          <span>{text.add}</span>
+          <span className="short" aria-hidden="true">
+            Pizza
+          </span>
         </button>
       </div>
       <div className="pizzas">
@@ -286,6 +336,8 @@ export default function App() {
             pizza={pizza}
             unit={unit}
             symbol={currencies[currency]}
+            text={text}
+            format={format}
             winner={index === comparison?.winner}
             result={results[index]}
             update={(changes) =>
@@ -306,17 +358,18 @@ export default function App() {
           </span>
         )}
       </div>
-      <Verdict pizzas={pizzas} comparison={comparison} unit={unit} />
+      <Verdict
+        pizzas={pizzas}
+        comparison={comparison}
+        unit={unit}
+        text={text}
+        format={format}
+      />
       <details>
         <summary>
-          How it works <Icon name="down" />
+          {text.how} <Icon name="down" />
         </summary>
-        <p>
-          A pizza’s area is π × (diameter ÷ 2)². Multiply the area and price by
-          the quantity to get your order totals. Divide total price by total
-          area to compare value. The lowest price per {unit}² wins, and the
-          percentage shows the savings over the next best deal.
-        </p>
+        <p>{text.explanation(unit)}</p>
       </details>
     </main>
   );

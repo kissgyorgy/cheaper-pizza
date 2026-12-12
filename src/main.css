@@ -1,4 +1,4 @@
-@import "@fontsource/caprasimo/latin-400.css";
+@import "@fontsource/caprasimo";
 @import "@fontsource-variable/dm-sans";
 
 :root {
@@ -181,20 +181,33 @@ select,
   background: var(--ink);
   color: var(--card);
 }
-.currency {
+.picker {
   position: relative;
 }
 select {
   appearance: none;
   padding: 0 38px 0 16px;
 }
-.currency svg {
+.picker svg,
+.language span {
   position: absolute;
   right: 12px;
   top: 50%;
   width: 17px;
   transform: translateY(-50%);
   pointer-events: none;
+}
+.language select {
+  padding-left: 42px;
+}
+.language svg:first-child {
+  left: 15px;
+  width: 19px;
+  stroke-width: 1.9;
+}
+.language span,
+.add .short {
+  display: none;
 }
 .reset {
   margin-left: auto;
@@ -253,6 +266,7 @@ select {
 }
 .badge {
   position: absolute;
+  z-index: 1;
   top: 18px;
   left: 16px;
   padding: 6px 12px;
@@ -354,6 +368,9 @@ select {
 .control input::-webkit-outer-spin-button {
   appearance: none;
   margin: 0;
+}
+.price:lang(hu) {
+  flex-direction: row-reverse;
 }
 .quantity {
   padding: 0;
@@ -554,6 +571,11 @@ details p {
 }
 
 @container (max-width: 346px) {
+  .badge {
+    font-size: 12px;
+    padding-inline: 8px;
+    gap: 4px;
+  }
   .fields,
   .totals {
     gap: 9px;
@@ -610,9 +632,25 @@ details p {
   select {
     padding: 0 27px 0 10px;
   }
-  .currency svg {
+  .picker svg {
     right: 8px;
     width: 14px;
+  }
+  .language select {
+    padding: 0;
+    width: 60px;
+    color: transparent;
+  }
+  .language option {
+    color: var(--ink);
+  }
+  .language svg:first-child {
+    display: none;
+  }
+  .language span {
+    display: block;
+    left: 11px;
+    width: auto;
   }
   .reset {
     padding: 0;
@@ -728,10 +766,7 @@ details p {
   }
 }
 
-@media (max-width: 375px) {
-  h1 {
-    font-size: 10.8vw;
-  }
+@media (max-width: 440px) {
   .toolbar {
     gap: 4px;
     font-size: 13px;
@@ -742,8 +777,23 @@ details p {
   .reset {
     width: 26px;
   }
+  .language select {
+    width: 56px;
+  }
   .add {
-    padding: 0 6px;
+    padding: 0 9px;
+  }
+  .add span {
+    display: none;
+  }
+  .add .short {
+    display: inline;
+  }
+}
+
+@media (max-width: 375px) {
+  h1 {
+    font-size: 10.8vw;
   }
   .control:not(.quantity) {
     padding-inline: 5px;
@@ -761,6 +811,15 @@ details p {
   }
   .badge {
     top: 15px;
+  }
+}
+
+@media (max-width: 365px) {
+  .add {
+    width: 40px;
+  }
+  .add .short {
+    display: none;
   }
 }
 
