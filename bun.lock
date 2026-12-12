@@ -5,12 +5,18 @@
     "": {
       "name": "cheaper-pizza",
       "dependencies": {
+        "@fontsource-variable/dm-sans": "^5.3.1",
+        "@fontsource/caprasimo": "^5.3.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
       },
     },
   },
   "packages": {
+    "@fontsource-variable/dm-sans": ["@fontsource-variable/dm-sans@5.3.1", "", {}, "sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg=="],
+
+    "@fontsource/caprasimo": ["@fontsource/caprasimo@5.3.1", "", {}, "sha512-uU7QliipHNEmJAn6zT33yrjbPq6A0gqoBIyD90R+VJHknErCMbD47iDVFC3udDeU+tzfj7IOLRaHfJEKQO/alA=="],
+
     "react": ["react@19.3.1", "", {}, "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="],
 
     "react-dom": ["react-dom@19.3.1", "", { "dependencies": { "scheduler": "^0.28.0" }, "peerDependencies": { "react": "^19.3.1" } }, "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="],
