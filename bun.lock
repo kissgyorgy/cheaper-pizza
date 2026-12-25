@@ -6,7 +6,7 @@
       "name": "cheaper-pizza",
       "dependencies": {
         "@fontsource-variable/dm-sans": "^5.3.1",
-        "@fontsource/caprasimo": "^5.3.1",
+        "@fontsource/caprasimo": "^6.0.0",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
       },
@@ -19,7 +19,7 @@
   "packages": {
     "@fontsource-variable/dm-sans": ["@fontsource-variable/dm-sans@5.3.1", "", {}, "sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg=="],
 
-    "@fontsource/caprasimo": ["@fontsource/caprasimo@5.3.1", "", {}, "sha512-uU7QliipHNEmJAn6zT33yrjbPq6A0gqoBIyD90R+VJHknErCMbD47iDVFC3udDeU+tzfj7IOLRaHfJEKQO/alA=="],
+    "@fontsource/caprasimo": ["@fontsource/caprasimo@6.0.0", "", {}, "sha512-X6FgMVaQ2fHDEt0vV9VE3F3Oj5uXiePZISujB9lja93C+hukLo2iZX6/IPCyQaOSiPwtsmkfpiS8CvP2raKC5w=="],
 
     "@oxc-project/types": ["@oxc-project/types@0.161.0", "", {}, "sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg=="],
 
