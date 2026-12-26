@@ -5,7 +5,7 @@
     "": {
       "name": "cheaper-pizza",
       "dependencies": {
-        "@fontsource-variable/dm-sans": "^5.3.1",
+        "@fontsource-variable/dm-sans": "^6.0.0",
         "@fontsource/caprasimo": "^5.3.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
@@ -17,7 +17,7 @@
     },
   },
   "packages": {
-    "@fontsource-variable/dm-sans": ["@fontsource-variable/dm-sans@5.3.1", "", {}, "sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg=="],
+    "@fontsource-variable/dm-sans": ["@fontsource-variable/dm-sans@6.0.0", "", {}, "sha512-4sap7Cq1XKLu7z6Gf2C8+S6uuaUt8m9OJ2uC64agNtA6TVzDkqziPjj2I4A703RBj2Rj/7H7n45ToDKcV5EbFA=="],
 
     "@fontsource/caprasimo": ["@fontsource/caprasimo@5.3.1", "", {}, "sha512-uU7QliipHNEmJAn6zT33yrjbPq6A0gqoBIyD90R+VJHknErCMbD47iDVFC3udDeU+tzfj7IOLRaHfJEKQO/alA=="],
 
